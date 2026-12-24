@@ -1,0 +1,28 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	chosen {
+		/* Send console output to a USB serial port. */
+		zephyr,console = &cdc_acm_uart0;
+	};
+
+	aliases {
+		sw0 = &user_button;
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		/* Button between GP15 and GND, using the internal pull-up. */
+		user_button: button_0 {
+			gpios = <&gpio0 15 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "User button";
+		};
+	};
+};
+
+&zephyr_udc0 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
